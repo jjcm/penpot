@@ -34,7 +34,9 @@
 
   @font-face {
     font-family: "#{$style-name}";
-    src: url($filepath + ".ttf") format("truetype");
+    src:
+      url($filepath + ".woff2") format("woff2-variations"),
+      url($filepath + ".ttf") format("truetype");
     unicode-range: $unicode-range;
   }
 }
