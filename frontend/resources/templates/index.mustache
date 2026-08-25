@@ -17,8 +17,16 @@
     <meta name="twitter:site" content="@penpotapp">
     <meta name="twitter:creator" content="@penpotapp">
     <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-    <link id="theme" href="css/main.css?version={{& version_tag}}" rel="stylesheet" type="text/css" />
-    <link href="css/ui.css?version={{& version_tag}}" rel="stylesheet" type="text/css" />
+    <!-- The stylesheets are loaded asynchronously (preload + swap) so
+         first paint of the inline boot splash does not wait on a CSS
+         round trip; they are always applied long before the app
+         renders. -->
+    <link id="theme" href="css/main.css?version={{& version_tag}}" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" type="text/css" />
+    <link href="css/ui.css?version={{& version_tag}}" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" type="text/css" />
+    <noscript>
+      <link href="css/main.css?version={{& version_tag}}" rel="stylesheet" type="text/css" />
+      <link href="css/ui.css?version={{& version_tag}}" rel="stylesheet" type="text/css" />
+    </noscript>
     {{#isDebug}}
     <link href="css/debug.css?version={{& version_tag}}" rel="stylesheet" type="text/css" />
     {{/isDebug}}
