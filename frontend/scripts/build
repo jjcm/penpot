@@ -63,3 +63,14 @@ rsync -avr ../plugins/dist/apps/ target/dist/plugins/;
 mkdir -p target/dist/plugins/mcp;
 rsync -avr ../mcp/packages/plugin/dist/ target/dist/plugins/mcp/;
 
+# Precompress text assets so the web server can serve static .gz/.br
+# siblings (gzip_static / brotli_static) instead of re-compressing on
+# every request at a lower quality level. config.js is excluded because
+# the container entrypoint regenerates it at startup, and source maps
+# are excluded because they are not on any user-facing path.
+find target/dist -type f \
+     \( -name '*.js' -o -name '*.css' -o -name '*.svg' \
+        -o -name '*.html' -o -name '*.wasm' \) \
+     ! -name 'config.js' ! -name '*.map' -print0 \
+    | xargs -0 -P "$(nproc)" -I{} sh -c 'gzip -9kf "{}" && brotli -f -q 11 -o "{}.br" "{}"'
+

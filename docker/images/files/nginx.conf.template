@@ -1,5 +1,6 @@
 worker_processes auto;
 pid /tmp/nginx.pid;
+include /etc/nginx/modules-enabled/*.conf;
 include /etc/nginx/overrides/main.d/*.conf;
 
 events {
@@ -42,6 +43,7 @@ http {
     gzip_vary on;
     gzip_proxied any;
     gzip_static on;
+    brotli_static on;
     gzip_comp_level 6;
     gzip_buffers 16 8k;
     gzip_http_version 1.1;
