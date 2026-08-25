@@ -30,14 +30,20 @@
   (preg/signal-runtime-ready))
 
 (defn initialize
+  {:lazy-loadable true}
   []
   (ptk/reify ::initialize
     ptk/WatchEvent
     (watch [_ _ stream]
       (set! errors/is-plugin-error? runtime/isPluginError)
 
-      (->> stream
-           (rx/filter (ptk/type? ::features/initialize))
+      ;; This event may be emitted from a lazily loaded module, so it
+      ;; can subscribe after `::features/initialize` has already been
+      ;; dispatched; the initial `::recheck` covers that case by
+      ;; testing the feature flag on subscription.
+      (->> (rx/merge
+            (rx/of ::recheck)
+            (rx/filter (ptk/type? ::features/initialize) stream))
            (rx/observe-on :async)
            (rx/filter #(features/active-feature? @st/state "plugins/runtime"))
            (rx/take 1)
