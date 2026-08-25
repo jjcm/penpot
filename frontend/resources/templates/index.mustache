@@ -38,13 +38,61 @@
     <script src="{{& polyfills}}"></script>
     {{/manifest}}
 
+    <style>
+      /* Boot splash: paints the login illustration from the document
+         itself while the application loads. Only shown for anonymous
+         auth navigation (see the inline script after the app root);
+         geometry mirrors the auth-section grid so the React render
+         replaces it without layout shift. */
+      .penpot-splash { display: none; }
+      @media (min-width: 993px) {
+        .penpot-splash.visible {
+          display: grid;
+          grid-template-columns: repeat(5, 1fr);
+          gap: 2rem;
+          padding: 2rem;
+          align-items: center;
+          block-size: 100vh;
+          inline-size: 100%;
+          background: #18181a;
+        }
+      }
+      .penpot-splash > div {
+        grid-column: 1 / 4;
+        display: flex;
+        justify-content: center;
+        justify-self: center;
+        inline-size: 40vw;
+      }
+      .penpot-splash img { max-inline-size: 100%; }
+    </style>
+
     <!--cookie-consent-->
   </head>
   <body>
     {{> ../public/images/sprites/symbol/icons.svg }}
     {{> ../public/images/sprites/symbol/cursors.svg }}
     {{> ../public/images/sprites/assets.svg }}
-    <div id="app"></div>
+    <div id="app"><main class="penpot-splash"><div><img data-src="images/registration-illustration.png" alt=""></div></main></div>
+    <script>
+      (function () {
+        try {
+          var splash = document.querySelector(".penpot-splash");
+          var hash = location.hash;
+          var authNav = hash === "" || hash === "#/" || hash.indexOf("#/auth/login") === 0;
+          var user = localStorage.getItem("penpot-user") || "";
+          var authenticated = user.indexOf("~:profile") !== -1 &&
+                              user.indexOf("00000000-0000-0000-0000-000000000000") === -1;
+          if (authNav && !authenticated) {
+            var img = splash.querySelector("img");
+            img.src = img.getAttribute("data-src");
+            splash.classList.add("visible");
+          } else {
+            splash.parentNode.removeChild(splash);
+          }
+        } catch (e) {}
+      })();
+    </script>
     <section id="modal"></section>
 
     {{# manifest}}
