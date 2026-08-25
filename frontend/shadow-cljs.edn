@@ -20,14 +20,23 @@
    {:shared
     {:entries []}
 
+    ;; Intermediate chunk for code shared only between the heavy
+    ;; authenticated modules (workspace, dashboard, settings, viewer,
+    ;; plugins). Keeping them off :shared means the entry module (and
+    ;; with it the anonymous auth pages) does not download code that
+    ;; only those routes use.
+    :app-shared
+    {:entries []
+     :depends-on #{:shared}}
+
     :main
-    {:entries [app.main app.plugins.api]
+    {:entries [app.main]
      :depends-on #{:shared}
      :exports {init app.main/init}}
 
     :util-highlight
     {:entries [app.util.code-highlight]
-     :depends-on #{:shared}}
+     :depends-on #{:app-shared}}
 
     :main-auth
     {:entries [app.main.ui.auth
@@ -36,23 +45,27 @@
 
     :main-viewer
     {:entries [app.main.ui.viewer]
-     :depends-on #{:shared :main-auth}}
+     :depends-on #{:app-shared :main-auth}}
 
     :main-workspace
     {:entries [app.main.ui.workspace]
-     :depends-on #{:shared}}
+     :depends-on #{:app-shared}}
 
     :main-dashboard
     {:entries [app.main.ui.dashboard]
-     :depends-on #{:shared}}
+     :depends-on #{:app-shared}}
 
     :main-settings
     {:entries [app.main.ui.settings]
-     :depends-on #{:shared}}
+     :depends-on #{:app-shared}}
+
+    :main-plugins
+    {:entries [app.plugins features]
+     :depends-on #{:app-shared}}
 
     :render
     {:entries [app.render]
-     :depends-on #{:shared}
+     :depends-on #{:app-shared}
      :exports {init app.render/init}}
 
     :rasterizer

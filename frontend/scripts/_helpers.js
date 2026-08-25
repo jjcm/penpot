@@ -218,7 +218,9 @@ async function generateManifest() {
     importmap: JSON.stringify({
       imports: {
         "./js/shared.js": "./js/shared.js?version=" + VERSION_TAG,
+        "./js/app-shared.js": "./js/app-shared.js?version=" + VERSION_TAG,
         "./js/main.js": "./js/main.js?version=" + VERSION_TAG,
+        "./js/main-plugins.js": "./js/main-plugins.js?version=" + VERSION_TAG,
         "./js/render.js": "./js/render.js?version=" + VERSION_TAG,
         "./js/render-wasm.js": "./js/render-wasm.js?version=" + VERSION_TAG,
         "./js/rasterizer.js": "./js/rasterizer.js?version=" + VERSION_TAG,
