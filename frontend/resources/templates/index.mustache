@@ -78,9 +78,6 @@
     <!--cookie-consent-->
   </head>
   <body>
-    {{> ../public/images/sprites/symbol/icons.svg }}
-    {{> ../public/images/sprites/symbol/cursors.svg }}
-    {{> ../public/images/sprites/assets.svg }}
     <div id="app"><main class="penpot-splash"><div><img data-src="images/registration-illustration.png" alt=""></div></main></div>
     <script>
       (function () {
@@ -102,6 +99,13 @@
       })();
     </script>
     <section id="modal"></section>
+
+    <!-- The sprite sheets sit below the app root so the critical boot
+         markup streams and paints first; same-document use references
+         resolve regardless of position. -->
+    {{> ../public/images/sprites/symbol/icons.svg }}
+    {{> ../public/images/sprites/symbol/cursors.svg }}
+    {{> ../public/images/sprites/assets.svg }}
 
     {{# manifest}}
     <script type="module" src="{{& libs}}"></script>
